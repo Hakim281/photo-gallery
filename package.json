@@ -1,0 +1,21 @@
+{
+  "name": "stillroom-gallery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:persistence": "node tests/persistence.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^6.0.0"
+  }
+}
