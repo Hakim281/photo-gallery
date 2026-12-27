@@ -1,5 +1,5 @@
 [build]
-  command = "pnpm build"
+  command = "corepack pnpm install --frozen-lockfile && corepack pnpm build"
   publish = "dist"
   functions = "netlify/functions"
 

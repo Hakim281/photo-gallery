@@ -23,5 +23,5 @@ export default defineConfig(({mode})=>{
       }catch(error){console.error(error);res.writeHead(500);res.end('Gallery unavailable')}
     });
   }
-  return {plugins:[{name:'local-gallery-api',configureServer:middleware,configurePreviewServer:middleware}]};
+  return {esbuild:{jsx:'automatic'},plugins:[{name:'local-gallery-api',configureServer:middleware,configurePreviewServer:middleware}]};
 });
