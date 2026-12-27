@@ -5,7 +5,7 @@ A shared photography gallery built with React, GSAP, Three.js, Netlify Functions
 ## Deploy to Netlify
 
 1. Put this project in a Git repository and import it into Netlify. If it is inside a larger repository, set the base directory to this project folder.
-2. Netlify reads `netlify.toml`. The build command is `pnpm build`, the publish directory is `dist`, and the functions directory is `netlify/functions`.
+2. Netlify reads `netlify.toml`. The build command installs dependencies and builds with the pnpm version pinned in `package.json`, the publish directory is `dist`, and the functions directory is `netlify/functions`.
 3. In Netlify environment variables, set `GALLERY_ADMIN_KEY` to a long, unique studio key available to Functions. Redeploy after setting it. Keep the key private.
 4. Open the deployed site. **Contribute** publishes photos immediately. **Manage gallery** in the footer opens the studio for editing or deleting photos using the key.
 
@@ -15,9 +15,9 @@ The Function uses the site-wide `out-of-pocket-gallery-v1` Blobs store, so new p
 
 ## Upload limits and visibility
 
-Uploads are public immediately. Each image may be up to 4 MB. Supported formats are JPEG, PNG, WebP, GIF and AVIF. The per-file limit leaves room for Netlify Function request overhead. Multiple images are sent one at a time. Captions and custom moments are stored centrally as well.
+Uploads are public immediately. Each image may be up to 4 MB. The browser makes a smaller JPEG copy of larger photos before sending them; GIFs over the limit are refused. Supported formats are JPEG, PNG, WebP, GIF and AVIF. The per-file limit leaves room for Netlify Function request overhead. Multiple images are sent one at a time. Captions and custom moments are stored centrally as well.
 
-Anyone with the link can contribute. Studio management requires the configured key. Consider moderation and usage limits before opening the gallery to a large public audience.
+Anyone with the link can contribute. Files are stored as sent, so they can include the location where they were taken. A deleted photo can stay in caches for up to an hour. Studio management requires the configured key. Consider moderation and usage limits before opening the gallery to a large public audience.
 
 ## Local development
 
@@ -27,7 +27,7 @@ The deployed Function uses Netlify Blobs. The local file adapter is not included
 
 ## Older browser-only photos
 
-Use **Contribute → Import photos from this browser**, review the previews and save to publish. This can read the earlier IndexedDB archive only from the same browser and website origin. If the old photos are on a different address, open the old site to access them or reselect the original files on the new site. Importing never publishes automatically.
+Use **Contribute → Import photos from this browser**, review the previews and save to publish. This looks for images in any IndexedDB database, because the earlier archive's exact layout is not recorded. It can read them only from the same browser and website origin. If the old photos are on a different address, open the old site to access them or reselect the original files on the new site. Importing never publishes automatically.
 
 ## Tests
 
@@ -39,6 +39,9 @@ Run `pnpm build` and `pnpm test:persistence`. The latter requires Chrome or Chro
 - `server/gallery-api.js` implements the shared gallery API.
 - `server/file-store.js` provides local development storage.
 - `src/sharedGalleryStore.js` and `src/usePhotoArchive.js` connect React to the API.
+- `src/App.jsx`, `src/Contribute.jsx`, `src/Studio.jsx` and `src/Viewer.jsx` are the interface.
+- `src/printTable.js` draws the Three.js prints at the top of the page.
+- `src/prepareImage.js` checks photos and shrinks those over the limit.
 - `src/galleryStore.js` remains for importing older browser data.
 - `src/motion.js` and `src/style.css` contain the gallery motion and styling.
 
