@@ -2,8 +2,4 @@ node_modules
 dist
 
 *.log
-
-.gallery-dev-data
-.env
-.env.*
-!.env.example
+.netlify
