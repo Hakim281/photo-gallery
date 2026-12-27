@@ -193,9 +193,11 @@ export function createGalleryHandler({getStorage, getAdminKey}) {
         }
         throw new ApiError(400, 'Unknown action.');
       }
-      if (method === 'PATCH' || method === 'DELETE') {
+      // Anyone with the link can edit. Only deleting needs the studio key.
+      if (method === 'PATCH') return await edit(url, request, getStorage());
+      if (method === 'DELETE') {
         requireStudio(request);
-        return method === 'PATCH' ? await edit(url, request, getStorage()) : await remove(url, getStorage());
+        return await remove(url, getStorage());
       }
       throw new ApiError(405, 'Method not allowed.');
     } catch (error) {

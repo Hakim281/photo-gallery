@@ -89,7 +89,7 @@ try {
     await bob.locator('.viewer').waitFor({state: 'detached'});
   });
 
-  await step('the server refuses edits without the key, fake images and oversized files', async () => {
+  await step('the server refuses deletes without the key, fake images and oversized files', async () => {
     const {photos: [photo]} = await (await fetch(`${url}/api/gallery`)).json();
     assert.equal((await fetch(`${url}/api/gallery?photo=${photo.id}`, {method: 'DELETE'})).status, 401);
     const send = bytes => {
@@ -102,17 +102,18 @@ try {
     assert.equal((await fetch(`${url}/api/gallery?image=../../package.json`)).status, 404);
   });
 
-  await step('the studio rejects a wrong key, then edits and deletes', async () => {
-    await bob.getByRole('button', {name: 'Manage gallery'}).click();
-    await bob.locator('[name=key]').fill('wrong');
-    await bob.getByRole('button', {name: 'Open studio'}).click();
-    await bob.getByText('That studio key is not right.').waitFor();
-    await bob.locator('[name=key]').fill(key);
-    await bob.getByRole('button', {name: 'Open studio'}).click();
+  await step('anyone can edit, and deleting needs the right key', async () => {
+    await bob.getByRole('button', {name: 'Edit gallery'}).click();
     const edited = bob.getByRole('form', {name: 'First ferry'});
     await edited.locator('[name=caption]').fill('Morning ferry');
     await edited.getByRole('button', {name: 'Save'}).click();
     await bob.getByRole('form', {name: 'Morning ferry'}).getByRole('button', {name: 'Saved'}).waitFor();
+    assert.equal(await bob.getByRole('button', {name: 'Delete photo'}).count(), 0);
+    await bob.locator('[name=key]').fill('wrong');
+    await bob.getByRole('button', {name: 'Unlock deleting'}).click();
+    await bob.getByText('That studio key is not right.').waitFor();
+    await bob.locator('[name=key]').fill(key);
+    await bob.getByRole('button', {name: 'Unlock deleting'}).click();
     const doomed = bob.getByRole('form', {name: 'Second ferry'});
     await doomed.getByRole('button', {name: 'Delete photo'}).click();
     await doomed.getByRole('button', {name: 'Delete for good'}).click();

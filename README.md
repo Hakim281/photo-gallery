@@ -7,7 +7,7 @@ A shared photography gallery built with React, GSAP, Three.js, Netlify Functions
 1. Put this project in a Git repository and import it into Netlify. If it is inside a larger repository, set the base directory to this project folder.
 2. Netlify reads `netlify.toml`. The build command installs dependencies and builds with the pnpm version pinned in `package.json`, the publish directory is `dist`, and the functions directory is `netlify/functions`.
 3. In Netlify environment variables, set `GALLERY_ADMIN_KEY` to a long, unique studio key available to Functions. Redeploy after setting it. Keep the key private.
-4. Open the deployed site. **Contribute** publishes photos immediately. **Manage gallery** in the footer opens the studio for editing or deleting photos using the key.
+4. Open the deployed site. **Contribute** publishes photos immediately. **Edit gallery** in the footer lets anyone edit captions, names and moments. Deleting needs the key.
 
 Deploy the project through Netlify's build pipeline so the Function is included. Uploading only `dist` as a static site will not deploy the backend.
 
@@ -17,7 +17,7 @@ The Function uses the site-wide `out-of-pocket-gallery-v1` Blobs store, so new p
 
 Uploads are public immediately. Each image may be up to 4 MB. The browser makes a smaller JPEG copy of larger photos before sending them; GIFs over the limit are refused. Supported formats are JPEG, PNG, WebP, GIF and AVIF. The per-file limit leaves room for Netlify Function request overhead. Multiple images are sent one at a time. Captions and custom moments are stored centrally as well.
 
-Anyone with the link can contribute. Files are stored as sent, so they can include the location where they were taken. A deleted photo can stay in caches for up to an hour. Studio management requires the configured key. Consider moderation and usage limits before opening the gallery to a large public audience.
+Anyone with the link can contribute. Files are stored as sent, so they can include the location where they were taken. A deleted photo can stay in caches for up to an hour. Anyone with the link can also edit. Deleting requires the configured key. Consider moderation and usage limits before opening the gallery to a large public audience.
 
 ## Local development
 

@@ -25,13 +25,13 @@ function Row({kind, item, studioKey, onSaved, onDeleted, children}) {
       onSubmit={event => {
         event.preventDefault();
         const data = Object.fromEntries(new FormData(event.currentTarget));
-        run(() => updateItem(kind, item.id, data, studioKey), saved => { onSaved(saved); setState('saved'); });
+        run(() => updateItem(kind, item.id, data), saved => { onSaved(saved); setState('saved'); });
       }}
     >
       {children}
       <div className="actions">
         <button className="button dark" disabled={state === 'busy'}>{state === 'saved' ? 'Saved' : 'Save'}</button>
-        {state === 'confirm' ? <>
+        {!studioKey ? null : state === 'confirm' ? <>
           <button type="button" className="button danger" onClick={() => run(() => deleteItem(kind, item.id, studioKey), onDeleted)}>Delete for good</button>
           <button type="button" className="link" onClick={() => setState('idle')}>Keep</button>
         </> : (
@@ -64,20 +64,12 @@ export default function Studio({archive, studioKey, onUnlock, onClose}) {
   }
 
   return (
-    <Dialog label="Manage gallery" className="sheet" onClose={onClose}>
+    <Dialog label="Edit gallery" className="sheet" onClose={onClose}>
       <header>
-        <h2>Manage gallery</h2>
+        <h2>Edit gallery</h2>
         <CloseButton onClick={onClose} />
       </header>
-      {!studioKey ? (
-        <form className="unlock" onSubmit={unlock}>
-          <label>Studio key
-            <input name="key" type="password" required autoComplete="current-password" autoFocus />
-          </label>
-          {error && <p className="error" role="alert">{error}</p>}
-          <button className="button" disabled={busy}>Open studio</button>
-        </form>
-      ) : <>
+      <p className="fine">Anyone with the link can edit. Changes show for everyone.</p>
         <h3>Photos</h3>
         {!photos.length && <p>No photos have been published yet.</p>}
         {photos.map(photo => (
@@ -105,7 +97,15 @@ export default function Studio({archive, studioKey, onUnlock, onClose}) {
             </div>
           </Row>
         ))}
-      </>}
+        {studioKey ? <p className="fine">Deleting is unlocked until you reload the page.</p> : (
+          <form className="unlock" onSubmit={unlock}>
+            <label>Studio key (only needed to delete)
+              <input name="key" type="password" required autoComplete="current-password" />
+            </label>
+            {error && <p className="error" role="alert">{error}</p>}
+            <button className="button dark" disabled={busy}>Unlock deleting</button>
+          </form>
+        )}
     </Dialog>
   );
 }

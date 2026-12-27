@@ -108,7 +108,7 @@ export default function App() {
 
     <footer className="site">
       <p>Out of Pocket Gallery 2026</p>
-      <button type="button" className="link" onClick={() => setPanel('studio')}>Manage gallery</button>
+      <button type="button" className="link" onClick={() => setPanel('studio')}>Edit gallery</button>
     </footer>
 
     {panel === 'contribute' && (
